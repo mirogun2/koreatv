@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>한국 TV</title>
-<script>window.loadKoreaTVVersion=2;</script>
+<script>window.koreaTVVersion=3;</script>
 <script id="channels" type="application/json">
 [
   {
@@ -618,12 +618,12 @@ function loadYoutube(){
  });
  return apiPromise;
 }
-function embedYoutube(c){
+function embedYoutube(c,liveVideo){
  const id=seq,f=document.createElement('iframe');frame=f;
- const path=c.mode==='live'?'live_stream?channel='+c.channelId:'videoseries?list=UU'+c.channelId.slice(2);
+ const path=liveVideo?liveVideo+'?':c.mode==='live'?'live_stream?channel='+c.channelId+'&':'videoseries?list=UU'+c.channelId.slice(2)+'&';
  f.title=c.name;f.id='youtube-player';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
  f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- f.src='https://www.youtube.com/embed/'+path+'&autoplay=1&rel=0&playsinline=1&enablejsapi=1&mute='+
+ f.src='https://www.youtube.com/embed/'+path+'autoplay=1&rel=0&playsinline=1&enablejsapi=1&mute='+
   (muted?'1':'0')+'&origin='+encodeURIComponent(location.origin);
  f.onerror=()=>{if(id===seq)off()};
  media.appendChild(f);
@@ -638,9 +638,18 @@ function embedYoutube(c){
   skips++;
   setState(false,'다음 영상 '+skips+'/10');
   waitForVideo();
-  try{
-   event.target.nextVideo();
-  }catch(e){off()}
+  try{event.target.nextVideo()}catch(e){if(c.mode!=='live'){off();return}}
+  if(c.mode==='live'){
+   // A live player has no next item. The app can verify the official current broadcast.
+   if(liveVideo||!new URLSearchParams(location.search).has('app')){off();return}
+   if(skips!==1)return;
+   setState(false,'실시간 방송 확인 중');
+   fetch('./_live/'+c.channelId,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(videoId=>{
+    if(id!==seq||playing)return;
+    if(!/^[A-Za-z0-9_-]{11}$/.test(videoId)){off();return}
+    clean();setState(false,'연결 중');embedYoutube(c,videoId);
+   }).catch(()=>{if(id===seq&&!playing)off()});
+  }
  }
  waitForVideo();
  loadYoutube().then(api=>{

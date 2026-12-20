@@ -66,7 +66,8 @@ py -3.13 -B -X utf8 scripts\refresh.py --serve
 | [연합뉴스TV](https://www.youtube.com/@yonhapnewstv23/live) | `UCTHCOPwqNfZ0uiKOvFyhGwg` | live |
 
 - **playlist** 18개는 채널 ID의 UC를 UU로 바꿔 전체 업로드 재생목록을 엽니다. **live** 2개는 UC ID로 실시간 방송을 엽니다.
-- [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference)에서 오류 101·150 등을 받으면 `nextVideo()`로 같은 채널의 다음 영상을 시도합니다. 채널을 선택할 때마다 최대 10회까지 건너뜁니다. 재생목록이 끝났거나 실시간 방송에 다음 영상이 없으면 원본 페이지를 열어 확인하세요.
+- [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference)에서 오류 101·150 등을 받으면 `nextVideo()`로 같은 재생목록의 다음 영상을 시도합니다. 한 번 채널을 선택할 때마다 최대 10회까지 건너뜁니다.
+- 다음 영상이 없는 실시간 채널에서 오류가 나면 Android 앱이 방송사의 공식 `/live` 페이지를 확인합니다. 채널 ID가 일치하고 현재 생방송 중이며 외부 재생이 허용된 영상만 같은 플레이어에서 다시 엽니다. 확인하지 못했을 때나 웹에서 실시간 재생이 막혔을 때는 **새 탭으로 열기**를 누르세요. 이 조회는 앱에서 시청할 때만 이뤄지며 정기 갱신 대상에는 포함되지 않습니다.
 - TV는 표시명, 유튜브는 채널 ID로 마지막 선택을 기억합니다. 이름이 같은 tvN D ENT 두 항목도 구분합니다.
 
 ## Android 앱

@@ -81,6 +81,7 @@ public final class Player extends Activity {
         cookies.setAcceptCookie(true);
         cookies.setAcceptThirdPartyCookies(browser, true);
         final String ads=readAsset("ads.js");
+        final LiveBroadcast live=new LiveBroadcast(readAsset("koreatv.html"));
         final String agent=s.getUserAgentString();
         final boolean docStart=WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT);
         Log.i("KoreaTV","Document-start support: "+docStart);
@@ -91,6 +92,10 @@ public final class Player extends Activity {
         browser.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest req) {
                 Uri u=req.getUrl();
+                if(!req.isForMainFrame() && "mirogun2.github.io".equals(u.getHost()) && "GET".equals(req.getMethod())) {
+                    WebResourceResponse current=live.lookup(u);
+                    if(current!=null)return current;
+                }
                 if(AdFilter.blocked(u.getHost(),u.getPath())) {
                     Log.d("KoreaTV","Ad request blocked");
                     return new WebResourceResponse("text/plain","UTF-8",204,"No Content",
@@ -121,7 +126,7 @@ public final class Player extends Activity {
             }
             @Override public void onPageFinished(WebView v, String url) {
                 if (!url.startsWith(PAGE)) return;
-                if (!usedAsset) v.evaluateJavascript("!!document.querySelector('#channels') && typeof loadKoreaTVVersion!=='undefined'",
+                if (!usedAsset) v.evaluateJavascript("!!document.querySelector('#channels') && window.koreaTVVersion>=3",
                     ready->{if(!"true".equals(ready))fallback();});
                 v.evaluateJavascript(ads,null);
                 v.evaluateJavascript("(function(){if(window.ktvReport)return;window.ktvReport=true;"+
@@ -161,7 +166,7 @@ public final class Player extends Activity {
         String html=readAsset("koreatv.html");
         browser.post(()->{
             if(!isFinishing() && browser!=null)
-                browser.loadDataWithBaseURL(PAGE,html,"text/html","utf-8",PAGE);
+                browser.loadDataWithBaseURL(PAGE+"?app=2.0",html,"text/html","utf-8",PAGE);
         });
     }
     private void closeFullscreen(){
