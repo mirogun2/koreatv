@@ -55,3 +55,12 @@ class DailyChecks(unittest.TestCase):
         self.assertIsNone(d.tv_result({"disabled": True}, "iframe 200 (playback unconfirmed; state preserved)"))
         self.assertIsNone(d.tv_result({"disabled": True}, "TV Garden skipped (ValueError)"))
         self.assertFalse(d.tv_result({"disabled": True}, "no replacement"))
+
+    def test_oembed_rejects_other_publishers(self):
+        data = {"type": "video", "provider_name": "YouTube", "html": "/embed/abcdefghijk",
+                "author_url": self.row["fallbackUrl"]}
+        with patch.object(d.tv, "curl", return_value=({}, d.json.dumps(data), "")):
+            self.assertTrue(d.public_embed(self.row, "abcdefghijk"))
+        data["author_url"] = "https://www.youtube.com/@unrelated"
+        with patch.object(d.tv, "curl", return_value=({}, d.json.dumps(data), "")):
+            self.assertFalse(d.public_embed(self.row, "abcdefghijk"))

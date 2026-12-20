@@ -6,7 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urlencode, urlsplit
 if __package__:
     from . import refresh as tv
 else:
@@ -89,6 +89,21 @@ def video_status(cid, video):
         return None
 
 
+def public_embed(row, video):
+    """Secondary availability signal when the runner gets no player metadata."""
+    link = f"{YOUTUBE}/watch?v={video}"
+    url = YOUTUBE + "/oembed?" + urlencode({"url": link, "format": "json"})
+    try:
+        _, raw, _ = tv.curl(url, limit=120000)
+        data = json.loads(raw)
+        author = data["author_url"].rstrip("/")
+        allowed = {row["fallbackUrl"].rstrip("/"), YOUTUBE + "/channel/" + row["channelId"]}
+        return (author in allowed and data["type"] == "video" and data["provider_name"] == "YouTube"
+                and f"/embed/{video}" in data["html"])
+    except (tv.Unavailable, KeyError, ValueError, AttributeError, TypeError):
+        return False
+
+
 def check_youtube(row):
     status, url = check_address(row)
     cid = row["channelId"]
@@ -115,7 +130,11 @@ def check_youtube(row):
             return True, url, backup
         outcomes.append(playable)
         if playable is None and not row.get("priority"):
-            break
+            if status is True and public_embed(row, video):
+                print(row["name"], "| matched public embed metadata")
+                return True, url, backup
+            if len(outcomes) >= 2:
+                break
     if backup and video_status(cid, backup) is True:
         return True, url, backup
     # A few blocked videos are insufficient evidence that an entire channel has closed.
