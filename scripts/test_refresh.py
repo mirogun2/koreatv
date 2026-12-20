@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 from types import SimpleNamespace
 from scripts import refresh as r
 
@@ -57,6 +57,28 @@ class Tests(unittest.TestCase):
                 self.assertTrue(rejected["disabled"])
             with patch.object(r,"find_player",return_value=(frame["iframe"],True)):
                 self.assertEqual(r.decide(rejected,self.missing,[],True)[0],frame)
+
+    def test_runner_does_not_override_viewer_on_embed_only_errors(self):
+        link = "https://www.youtube-nocookie.com/embed/abcdefghijk"
+        page = SimpleNamespace(name=self.row["name"], sources=[])
+        browser = MagicMock()
+        browser.new_page.return_value.evaluate.return_value = 150
+        with patch.dict(r.os.environ, {"GITHUB_ACTIONS":"true"}):
+            with self.assertRaises(r.Unavailable):
+                r.check_player(browser, link)
+            with patch.object(r,"garden_page",return_value=page), \
+                 patch.object(r,"find_player",side_effect=r.Unavailable("runner only")), \
+                 patch.object(r,"curl",return_value=({},b"",link)) as head:
+                for disabled in (False, True):
+                    frame = dict(self.row,url="",iframe=link,disabled=disabled)
+                    self.assertEqual(r.decide(frame,self.missing,[],True)[0],frame)
+                head.return_value=({"x-frame-options":"DENY"},b"",link)
+                self.assertTrue(r.decide(dict(frame,disabled=False),self.missing,[],True)[0]["disabled"])
+            browser.new_page.return_value.evaluate.return_value = 100
+            self.assertFalse(r.check_player(browser, link))
+        with patch.dict(r.os.environ, {"GITHUB_ACTIONS":"false"}):
+            browser.new_page.return_value.evaluate.return_value = 150
+            self.assertFalse(r.check_player(browser, link))
 
     def test_markup(self):
         page = r.Garden()

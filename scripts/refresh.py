@@ -249,6 +249,10 @@ def check_player(browser, link):
             error = tab.evaluate("window.playbackError || 0")
             if error:
                 print(f"Embedded player error {error}", flush=True)
+                if error in (101, 150) and os.environ.get("GITHUB_ACTIONS") == "true":
+                    # Embedded playback can be refused only at the runner's origin.
+                    # Keep the last viewer-tested state unless HTTP/frame headers also fail.
+                    raise Unavailable("runner-specific embedding refusal")
                 if error in (100, 101, 150):
                     return False
                 raise Unavailable("inconclusive player error")
@@ -344,7 +348,7 @@ def decide(row, status, candidates, frames=False):
             headers, _, _ = curl(row["iframe"], head=True)
             blocked = headers.get("x-frame-options","").lower() in ("deny","sameorigin")
             next_row["disabled"] = row["disabled"] or blocked
-            return next_row, "iframe blocked" if blocked else "iframe 200 (video unconfirmed)"
+            return next_row, "iframe blocked" if blocked else "iframe 200 (playback unconfirmed; state preserved)"
         except Unavailable:
             next_row["disabled"] = True
             return next_row, "iframe unavailable"
