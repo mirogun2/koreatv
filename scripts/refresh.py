@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import socket
+import shutil
 import subprocess
 import tempfile
 from datetime import datetime, timezone
@@ -248,13 +249,16 @@ def check_player(browser, link):
             error = tab.evaluate("window.playbackError || 0")
             if error:
                 print(f"Embedded player error {error}", flush=True)
-                return False
+                if error in (100, 101, 150):
+                    return False
+                raise Unavailable("inconclusive player error")
             if frame.evaluate("""() => {
                 const v=document.querySelector('video');
-                return !!(v && !v.paused && v.videoWidth && v.currentTime>0 && v.readyState>=2);
+                return !!(v && !v.paused && v.videoWidth && v.currentTime>0 && v.readyState>=2
+                          && !document.querySelector('.ad-showing'));
             }"""):
                 return True
-        return False
+        raise Unavailable("playback not confirmed")
     finally:
         tab.close()
 
@@ -263,7 +267,8 @@ def find_player(row):
     """Read the public watch link in the active TV Garden player, never a recommendation."""
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=["--mute-audio"])
+        options = {"channel": "chrome"} if shutil.which("google-chrome") else {}
+        browser = p.chromium.launch(headless=True, args=["--mute-audio"], **options)
         try:
             tab = browser.new_page(viewport={"width": 1060, "height": 600})
             tab.goto(row["page"], wait_until="domcontentloaded", timeout=25000)
@@ -277,10 +282,14 @@ def find_player(row):
             frame = box.element_handle().content_frame()
             if urlsplit(frame.url).hostname not in ("www.youtube-nocookie.com","www.youtube.com"):
                 raise ValueError("not an embedded player")
-            frame.wait_for_function(
-                "() => [...document.querySelectorAll('video')].some(v => !v.paused && v.videoWidth && v.readyState >= 2)",
-                timeout=22000)
-            href = frame.locator('a.ytp-title-link, a.ytmVideoInfoVideoTitle').first.get_attribute("href", timeout=5000)
+            # The channel can expose its public title link without starting autoplay.
+            # Check actual video playback in the separate player below.
+            title = frame.locator('a.ytp-title-link[href], a.ytmVideoInfoVideoTitle[href]').first
+            try:
+                href = title.get_attribute("href", timeout=14000)
+            except Exception:
+                print(f"{row['name']} | player title unavailable; checking saved iframe", flush=True)
+                return row["iframe"], check_player(browser, row["iframe"])
             code = re.search(r"(?:watch\?v=|/live/)([A-Za-z0-9_-]{11})(?:&|$|\?)", href)
             if not code or urlsplit(href).hostname not in ("www.youtube.com","youtube.com"):
                 raise ValueError("missing watch ID")
@@ -328,7 +337,9 @@ def decide(row, status, candidates, frames=False):
                 next_row["disabled"] = True
                 return next_row, "iframe playback rejected"
             except Exception as exc:
-                return next_row, f"iframe check skipped ({type(exc).__name__})"
+                # A runner timeout alone does not prove the user's player is blocked.
+                print(f"{row['name']} | playback not confirmed ({type(exc).__name__})")
+                # Still check response status and frame restrictions on the stored link.
         try:
             headers, _, _ = curl(row["iframe"], head=True)
             blocked = headers.get("x-frame-options","").lower() in ("deny","sameorigin")

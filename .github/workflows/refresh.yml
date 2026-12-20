@@ -30,7 +30,11 @@ jobs:
         run: |
           mkdir -p logs
           python -m pip install 'playwright==1.59.0' 2>&1 | tee -a "$RUNNER_TEMP/refresh-run.log"
-          python -m playwright install --with-deps chromium 2>&1 | tee -a "$RUNNER_TEMP/refresh-run.log"
+          if command -v google-chrome >/dev/null; then
+            google-chrome --version
+          else
+            python -m playwright install --with-deps chromium 2>&1 | tee -a "$RUNNER_TEMP/refresh-run.log"
+          fi
       - name: Check channels and replace dead links
         run: |
           python -u scripts/refresh.py --frames --message-file "$RUNNER_TEMP/commit.txt" 2>&1 | tee -a "$RUNNER_TEMP/refresh-run.log"

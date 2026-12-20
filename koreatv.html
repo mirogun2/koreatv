@@ -487,7 +487,9 @@ window.addEventListener('message',function(e){
  if(!data)return;
  if(data.event==='onError'){off();return}
  if(data.event==='onReady'||data.event==='initialDelivery'){
-  clearInterval(listen);
+  // The connection is ready. A provider intro or a required user gesture can exceed 24s.
+  clearTimeout(watchdog);clearInterval(listen);
+  if(!playing)setState(false,'재생 준비');
   command('addEventListener',['onError']);command('addEventListener',['onStateChange']);
   command(muted?'mute':'unMute');command('playVideo');
  }
