@@ -187,6 +187,11 @@ def index_by_name(names):
     return matches
 
 
+def source_name(row):
+    """Match the original station even when its viewer-facing name is shortened."""
+    return row.get("sourceName", row["name"])
+
+
 def load(text):
     found = list(ARRAY.finditer(text))
     if len(found) != 1:
@@ -197,7 +202,7 @@ def load(text):
             any(not n or re.search(r"[\x00-\x1f]", n) for n in names)):
         raise ValueError("empty or duplicate key")
     for row in rows:
-        if row["title"] != row["name"] + SUFFIX:
+        if row["title"] != source_name(row) + SUFFIX:
             raise ValueError("fixed name and source title do not match")
     return rows
 
@@ -319,7 +324,7 @@ def decide(row, status, candidates, frames=False):
             return next_row, "iptv-org " + reason
     try:
         page = garden_page(row["page"])
-        if page.name != row["name"]:
+        if page.name != source_name(row):
             raise ValueError("title changed")
         for link in page.sources:
             if link not in seen:
@@ -369,13 +374,13 @@ def refresh(frames=False, message=None):
     candidates = {}
     if not all(ok for ok,_ in results):
         try:
-            candidates = index_by_name([r["name"] for r in rows])
+            candidates = index_by_name([source_name(r) for r in rows])
         except (Unavailable, ValueError, KeyError, TypeError) as err:
             print("iptv-org skipped:", type(err).__name__)
     changes, after = [], []
     def evaluate(item):
         row, status = item
-        return decide(row, status, candidates.get(row["name"], []), frames)
+        return decide(row, status, candidates.get(source_name(row), []), frames)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         outcomes = list(pool.map(evaluate, zip(rows, results)))
     for row, result, (current, source) in zip(rows, results, outcomes):

@@ -24,7 +24,8 @@
     "disabled": false
   },
   {
-    "name": "HLCQ-DTV",
+    "name": "MBC",
+    "sourceName": "HLCQ-DTV",
     "title": "HLCQ-DTV - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/GCDtsdmWOrJKEn",
     "url": "https://ns1.tjmbc.co.kr/live/myStream.sdp/playlist.m3u8",
@@ -32,7 +33,8 @@
     "disabled": false
   },
   {
-    "name": "HLDP-DTV",
+    "name": "SBS",
+    "sourceName": "HLDP-DTV",
     "title": "HLDP-DTV - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/hI9SMCGhwuM1Tn",
     "url": "https://stream.ubc.co.kr/hls/ubctvstream/index.m3u8",
@@ -54,14 +56,6 @@
     "url": "",
     "iframe": "https://www.youtube-nocookie.com/embed/WpvCQaOxA7s",
     "disabled": false
-  },
-  {
-    "name": "Yonhap News TV",
-    "title": "Yonhap News TV - Watch South Korea TV Channel Free | tvgarden.world",
-    "page": "https://tvgarden.world/tv/kr/Waq68sXpLCovwO",
-    "url": "",
-    "iframe": "https://www.youtube-nocookie.com/embed/6QZ_qc75ihU",
-    "disabled": true
   },
   {
     "name": "어서와 한국은 처음이지",
@@ -382,7 +376,7 @@ THE SOFTWARE.
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const channels=JSON.parse($('channels').textContent);
+const channels=JSON.parse($('channels').textContent).filter(c=>!c.disabled);
 const tv=$('tv'),stage=$('stage'),media=$('media'),title=$('title'),message=$('message');
 const air=$('air'),play=$('play'),sound=$('sound'),touch=$('touch');
 const ytOrigin='https://www.youtube-nocookie.com';
@@ -390,6 +384,11 @@ let current,video,hls,frame,watchdog,listen,seq=0,playing=false,muted=true,wide=
 let saved='';
 try{saved=localStorage.getItem('koreatv.last')||''}catch(e){}
 $('count').textContent=channels.length+'개';
+if(!channels.length){
+ title.textContent='한국 TV';message.textContent='방송 없음';
+ play.disabled=sound.disabled=$('expand').disabled=true;
+ return;
+}
 const buttons=channels.map(function(c,i){
  const b=document.createElement('button'),num=document.createElement('span'),label=document.createElement('span');
  b.className=c.disabled?'off':'';
@@ -541,7 +540,7 @@ document.addEventListener('keydown',function(e){
  if(e.key==='Escape'&&wide)full();
  if(e.target===stage && (e.key==='Enter'||e.key===' ')){e.preventDefault();togglePlay()}
 });
-volume();select(channels.find(c=>c.name===saved)||channels[0],false);
+volume();select(channels.find(c=>c.name===saved||c.sourceName===saved)||channels[0],false);
 })();
 </script>
 </body>

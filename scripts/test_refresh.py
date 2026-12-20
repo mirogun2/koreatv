@@ -16,11 +16,23 @@ class Tests(unittest.TestCase):
         self.page = SimpleNamespace(name=self.row["name"], sources=[])
 
     def test_fixed_keys(self):
-        self.assertEqual(len(self.rows), 8)
+        self.assertEqual([row["name"] for row in self.rows], [
+            "EBS 1TV", "EBS 2TV", "MBC", "SBS", "TVCHOSUN JOY", "tvN D ENT", "어서와 한국은 처음이지"
+        ])
         self.assertEqual(r.replace(self.text, self.rows), self.text)
         self.rows[0]["name"] += "?"
         with self.assertRaises(ValueError):
             r.replace(self.text, self.rows)
+
+    def test_display_names_keep_station_keys(self):
+        for row, key in zip(self.rows[2:4], ("HLCQ-DTV", "HLDP-DTV")):
+            self.assertEqual(r.source_name(row), key)
+            page = SimpleNamespace(name=key, sources=["https://example.org/recovered.m3u8"])
+            with patch.object(r, "garden_page", return_value=page), patch.object(r, "check", return_value=(True, "200")):
+                recovered, _ = r.decide(row, self.missing, [])
+                self.assertEqual(recovered["url"], page.sources[0])
+                self.assertEqual(recovered["name"], row["name"])
+                self.assertEqual(r.source_name(recovered), key)
 
     def test_head(self):
         with patch.object(r,"curl",return_value=({"content-type":"text/html"},b"", "")) as req:

@@ -13,24 +13,23 @@ py -3.13 -B -X utf8 scripts\refresh.py --serve
 
 이 PC에서는 상위 폴더의 **한국TV열기.cmd**를 두 번 눌러도 됩니다. PC 전용 [시청 화면](http://127.0.0.1:8765/koreatv.html)이 열립니다. 종료할 때는 실행 창에서 Ctrl+C를 누릅니다. 시청 화면 이외의 파일은 제공하지 않습니다.
 
-## 채널별 첫 검사 결과
+## 채널 7개와 재생 방식
 
-2026년 12월 20일 한국 회선에서 PC용 Chrome으로 확인했습니다. 해외 접속과 실제 태블릿 재생은 확인하지 않았습니다. 이 표는 최초 확인 기록입니다. 갱신 뒤에는 [변경 기록](logs/refresh.log)과 HTML 상단의 채널 배열을 확인하세요.
+2026년 12월 20일 한국 회선에서 PC용 Chrome으로 확인했습니다. 3번 MBC와 4번 SBS는 기존 지역 방송을 그대로 재생합니다. 해외 접속 결과는 국가에 따라 다를 수 있습니다. 갱신 뒤에는 [변경 기록](logs/refresh.log)과 HTML 상단의 채널 배열을 확인하세요.
 
 | 채널명과 원본 | 직링크 사용 | 검증 결과 |
 | --- | --- | --- |
 | [EBS 1TV](https://tvgarden.world/tv/kr/IvsuFrM7fgKeFe) | 예 · HLS | HEAD·GET 200, M3U8 본문 및 Chrome 영상 재생 확인 |
 | [EBS 2TV](https://tvgarden.world/tv/kr/mMfQkG8CWfVeNj) | 예 · HLS | HEAD·GET 200, M3U8 본문 및 Chrome 영상 재생 확인 |
-| [HLCQ-DTV](https://tvgarden.world/tv/kr/GCDtsdmWOrJKEn) | 예 · HLS | HEAD·GET 200, M3U8 본문 및 Chrome 영상 재생 확인 |
-| [HLDP-DTV](https://tvgarden.world/tv/kr/hI9SMCGhwuM1Tn) | 예 · HLS | HEAD·GET 200, M3U8 본문 및 Chrome 영상 재생 확인 |
+| [MBC](https://tvgarden.world/tv/kr/GCDtsdmWOrJKEn) | 예 · HLS | HEAD·GET 200, M3U8 본문 및 Chrome 영상 재생 확인 |
+| [SBS](https://tvgarden.world/tv/kr/hI9SMCGhwuM1Tn) | 예 · HLS | HEAD·GET 200, M3U8 본문 및 Chrome 영상 재생 확인 |
 | [TVCHOSUN JOY](https://tvgarden.world/tv/kr/qfMepn6hwcvIUS) | 아니요 · iframe | TV Garden에서 확인한 영상 전용 iframe으로 Chrome 재생 확인 |
 | [tvN D ENT](https://tvgarden.world/tv/kr/ALMRp6hUXQ2Vmy) | 아니요 · iframe | TV Garden에서 확인한 영상 전용 iframe으로 Chrome 재생 확인 |
-| [Yonhap News TV](https://tvgarden.world/tv/kr/Waq68sXpLCovwO) | 아니요 · 비활성 | TV Garden 원본에서 재생되나 독립 iframe에서 YouTube 오류 150 발생. 재검사 대상 |
 | [어서와 한국은 처음이지](https://tvgarden.world/tv/kr/DtgYVbjB754i8Q) | 아니요 · iframe | TV Garden에서 확인한 영상 전용 iframe으로 Chrome 재생 확인 |
 
-- 원문 `<title>`을 배열의 `title`에 보존했습니다. 8개 제목의 공통 접미사 ` - Watch South Korea TV Channel Free | tvgarden.world`만 떼어 낸 값이 고정 이름 `name`입니다. 영문 대소문자와 띄어쓰기를 유지합니다.
+- 3번 MBC의 원본은 대전 MBC(`HLCQ-DTV`), 4번 SBS의 원본은 울산방송(`HLDP-DTV`)입니다. 자동 갱신은 화면 표시명(`name`)과 별도로 보관한 원본명(`sourceName`)으로 해당 방송을 찾습니다. 다른 채널은 표시명과 원본명이 같습니다.
 - [iptv-org 채널 정보](https://iptv-org.github.io/api/channels.json)에서 국가가 KR인 채널명을 정확히 대조한 뒤 [스트림 정보](https://iptv-org.github.io/api/streams.json)의 채널 ID를 연결합니다. 스트림 제목이 지역 방송사명으로 다르게 적힌 경우에도 채널 이름을 바꾸지 않습니다.
-- 최초 직링크 후보는 curl로 HEAD·GET을 보내 응답과 HLS 본문을 확인했습니다. 직링크가 없는 네 채널은 원본에서 재생 중인 영상의 링크를 확인한 후 영상만 iframe으로 표시합니다. 회색 채널을 눌러도 목록에서 사라지지 않으며 **방송 없음**으로 표시됩니다. [YouTube 플레이어 오류 안내](https://developers.google.com/youtube/iframe_api_reference#onError)를 참고하세요.
+- 영상 전용 iframe에서 재생되지 않은 Yonhap News TV는 목록에서 삭제했습니다. 남은 7개 채널 중 갱신 검사에서 재생 불가로 판정된 채널은 시청 화면에서 숨깁니다. 다음 검사에서 복구되면 다시 표시합니다.
 - 화면 자체에 광고나 지구본을 넣지 않았습니다. 외부 영상의 자체 안내와 광고는 해당 제공자가 관리합니다. 직링크 재생 실패 시 또는 파일 주소로 iframe 채널을 열 때는 TV Garden 원본을 대신 표시하므로 그 사이트의 화면과 재생 버튼이 보일 수 있습니다. 이 경우 플레이어 안에서 재생을 눌러야 할 수 있습니다. 다른 도메인의 원본 페이지 내부 오류는 바깥 화면에서 모두 감지할 수 없습니다.
 
 ## 갱신과 검증
