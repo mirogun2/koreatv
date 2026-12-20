@@ -126,7 +126,7 @@ public final class Player extends Activity {
             }
             @Override public void onPageFinished(WebView v, String url) {
                 if (!url.startsWith(PAGE)) return;
-                if (!usedAsset) v.evaluateJavascript("!!document.querySelector('#channels') && window.koreaTVVersion>=3",
+                if (!usedAsset) v.evaluateJavascript("!!document.querySelector('#channels') && window.koreaTVVersion>=5",
                     ready->{if(!"true".equals(ready))fallback();});
                 v.evaluateJavascript(ads,null);
                 v.evaluateJavascript("(function(){if(window.ktvReport)return;window.ktvReport=true;"+
@@ -158,7 +158,7 @@ public final class Player extends Activity {
     }
     private void refresh(){
         usedAsset=false;
-        browser.loadUrl(PAGE+"?v="+(System.currentTimeMillis()/21600000L)+"&app=2.0");
+        browser.loadUrl(PAGE+"?v="+(System.currentTimeMillis()/3600000L)+"&app=2.1");
     }
     private void fallback(){
         if(usedAsset || isFinishing())return;
@@ -166,7 +166,7 @@ public final class Player extends Activity {
         String html=readAsset("koreatv.html");
         browser.post(()->{
             if(!isFinishing() && browser!=null)
-                browser.loadDataWithBaseURL(PAGE+"?app=2.0",html,"text/html","utf-8",PAGE);
+                browser.loadDataWithBaseURL(PAGE+"?app=2.1",html,"text/html","utf-8",PAGE);
         });
     }
     private void closeFullscreen(){

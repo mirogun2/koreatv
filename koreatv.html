@@ -5,84 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>한국 TV</title>
-<script>window.koreaTVVersion=3;</script>
+<script>window.koreaTVVersion=5;</script>
 <script id="channels" type="application/json">
 [
   {
-    "name": "EBS 1TV",
+    "name": "EBS 1 교육",
     "title": "EBS 1TV - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/IvsuFrM7fgKeFe",
     "url": "https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/playlist.m3u8",
     "iframe": "",
-    "disabled": false
+    "disabled": false,
+    "sourceName": "EBS 1TV"
   },
   {
-    "name": "EBS 2TV",
+    "name": "EBS 2 교육",
     "title": "EBS 2TV - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/mMfQkG8CWfVeNj",
     "url": "https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/playlist.m3u8",
     "iframe": "",
-    "disabled": false
+    "disabled": false,
+    "sourceName": "EBS 2TV"
   },
   {
-    "name": "MBC",
+    "name": "MBC 실시간",
     "sourceName": "HLCQ-DTV",
     "title": "HLCQ-DTV - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/GCDtsdmWOrJKEn",
     "url": "https://ns1.tjmbc.co.kr/live/myStream.sdp/playlist.m3u8",
     "iframe": "",
-    "disabled": false
+    "disabled": false,
+    "previousName": "MBC"
   },
   {
-    "name": "SBS",
+    "name": "SBS 실시간",
     "sourceName": "HLDP-DTV",
     "title": "HLDP-DTV - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/hI9SMCGhwuM1Tn",
     "url": "https://stream.ubc.co.kr/hls/ubctvstream/index.m3u8",
     "iframe": "",
-    "disabled": false
+    "disabled": false,
+    "previousName": "SBS"
   },
   {
-    "name": "TVCHOSUN JOY",
+    "name": "TV조선 예능",
     "title": "TVCHOSUN JOY - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/qfMepn6hwcvIUS",
     "url": "",
     "iframe": "https://www.youtube-nocookie.com/embed/_7MdLkcOazc",
-    "disabled": false
+    "disabled": false,
+    "sourceName": "TVCHOSUN JOY"
   },
   {
-    "name": "tvN D ENT",
+    "name": "tvN 예능방송",
     "title": "tvN D ENT - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/ALMRp6hUXQ2Vmy",
     "url": "",
     "iframe": "https://www.youtube-nocookie.com/embed/WpvCQaOxA7s",
-    "disabled": false
+    "disabled": false,
+    "sourceName": "tvN D ENT"
   },
   {
-    "name": "Yonhap News TV",
+    "name": "연합 뉴스",
     "title": "Yonhap News TV - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/Waq68sXpLCovwO",
     "url": "",
     "iframe": "https://www.youtube-nocookie.com/embed/6QZ_qc75ihU",
-    "disabled": true
+    "disabled": true,
+    "sourceName": "Yonhap News TV",
+    "removed": true
   },
   {
-    "name": "어서와 한국은 처음이지",
+    "name": "어서와 한국은",
     "title": "어서와 한국은 처음이지 - Watch South Korea TV Channel Free | tvgarden.world",
     "page": "https://tvgarden.world/tv/kr/DtgYVbjB754i8Q",
     "url": "",
     "iframe": "https://www.youtube-nocookie.com/embed/W43kxODY9cc",
-    "disabled": false
+    "disabled": false,
+    "sourceName": "어서와 한국은 처음이지"
   },
   {
     "name": "나는 자연인이다",
     "type": "youtube",
     "channelId": "UCLtOnhCSyMjJHVrHu8C0niQ",
     "mode": "playlist",
-    "fallbackUrl": "https://www.youtube.com/@Jayeonin_MBN"
+    "fallbackUrl": "https://www.youtube.com/@Jayeonin_MBN",
+    "priority": true,
+    "backupVideo": "D9STYztiirI"
   },
   {
-    "name": "농부 농사이야기 모시레",
+    "name": "농사 이야기",
     "type": "youtube",
     "channelId": "UCmW283zhPSQRrzMYff_ldig",
     "mode": "playlist",
@@ -96,112 +107,112 @@
     "fallbackUrl": "https://www.youtube.com/@KBSLife"
   },
   {
-    "name": "달리 (SBS DALI)",
+    "name": "SBS 교양",
     "type": "youtube",
     "channelId": "UCPx-7AKiN1Z_qEVKhLQ5pAw",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@sbs_dali"
   },
   {
-    "name": "오분순삭",
+    "name": "MBC 오분순삭",
     "type": "youtube",
     "channelId": "UC9idb-NIhZrI6wkPesc3MUg",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@5minstealer"
   },
   {
-    "name": "엠뚜루마뚜루",
+    "name": "MBC 예능모음",
     "type": "youtube",
     "channelId": "UCiwQRG2sCcfjKkgxMEdJGPg",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@MBC_officialchannel"
   },
   {
-    "name": "MBCentertainment",
+    "name": "MBC 예능",
     "type": "youtube",
     "channelId": "UCiBr0bK06imaMbLc8sAEz0A",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@MBCentertainment"
   },
   {
-    "name": "옛능 (MBC 옛날 예능)",
+    "name": "MBC 옛날예능",
     "type": "youtube",
     "channelId": "UChY4PXxJI0aJYsGT1X6INWA",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@MBCentertainment_classic"
   },
   {
-    "name": "tvN Joy",
+    "name": "tvN 예능",
     "type": "youtube",
     "channelId": "UC78PMQprrZTbU0IlMDsYZPw",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@tvNJoy_official"
   },
   {
-    "name": "디글 (Diggle)",
+    "name": "tvN 인기예능",
     "type": "youtube",
     "channelId": "UCWYzc_p0GgfCepIWDHGFmEg",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@Diggle"
   },
   {
-    "name": "tvN D ENT",
+    "name": "tvN 예능클립",
     "type": "youtube",
     "channelId": "UCsRIHt5FkbGc6cQtCxt-ufA",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@tvNDENT"
   },
   {
-    "name": "샾잉 (#ing)",
+    "name": "tvN 몰아보기",
     "type": "youtube",
     "channelId": "UCwNVDlUgdBlmVWRPy4Nk0Dw",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@sharp_ing"
   },
   {
-    "name": "tvN DRAMA",
+    "name": "tvN 드라마",
     "type": "youtube",
     "channelId": "UC9w-h_ciMmX64TcLRcb1xPg",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@tvNDRAMA_official"
   },
   {
-    "name": "KBS Entertain",
+    "name": "KBS 예능",
     "type": "youtube",
     "channelId": "UCK1sVuXaDvJeNwl9noN5nOA",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@KBSEnt"
   },
   {
-    "name": "KBS Drama",
+    "name": "KBS 드라마",
     "type": "youtube",
     "channelId": "UChpjIaEgwtDZtmWEkzFulSA",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/KBSdrama"
   },
   {
-    "name": "SBS Catch",
+    "name": "SBS 드라마",
     "type": "youtube",
     "channelId": "UC3re3ueOE_6VZK85zlEUWFA",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@sbscatch"
   },
   {
-    "name": "빽능 (SBS 옛날 예능)",
+    "name": "SBS 옛날예능",
     "type": "youtube",
     "channelId": "UCvRIeQeTZDHRcqVZRu0XBug",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@BBACKENT"
   },
   {
-    "name": "MBN Entertainment",
+    "name": "MBN 예능",
     "type": "youtube",
     "channelId": "UCNpirWAcUohKojMB_8eLWFA",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@MBNentertainment"
   },
   {
-    "name": "YTN",
+    "name": "YTN 뉴스",
     "type": "youtube",
     "channelId": "UChlgI3UHCOnwUGzWzbJ3H5w",
     "mode": "live",
@@ -226,11 +237,11 @@ button:focus-visible,#stage:focus-visible,#openSource:focus-visible{outline:4px 
 button:hover{background:var(--light)}
 button:active{filter:brightness(.93)}
 svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
-#tv{width:100%;height:100%;display:grid;grid-template-columns:70% 30%;grid-template-rows:1fr}
+#tv{width:100%;height:100%;display:grid;grid-template-columns:56% 44%;grid-template-rows:1fr}
 #screen{display:flex;flex-direction:column;min-height:0;min-width:0}
 header,aside h2,footer{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-header,aside h2{height:36px;padding:0 13px;border-bottom:1px solid var(--line);margin:0}
-h1{font-size:20px;letter-spacing:-.035em;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header,aside h2{height:48px;padding:0 14px;border-bottom:1px solid var(--line);margin:0}
+h1{font-size:23px;letter-spacing:-.035em;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #air{display:flex;flex-shrink:0;align-items:center;margin-left:8px;white-space:nowrap;font-size:13px;color:var(--secondary);font-weight:600}
 #air:before{content:"";border-radius:50%;width:8px;height:8px;background:#91a2b8;margin-right:5px}
 #air.playing:before{background:#e23e3e}
@@ -250,15 +261,16 @@ footer button{display:inline-flex;align-items:center;justify-content:center;font
 footer svg{margin-right:6px;width:23px;height:23px}
 #expand{margin-left:auto}
 aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0;background:#f4f6fa}
-aside h2{font-size:16px;letter-spacing:-.03em;background:#fff}
-#count{font-weight:500;color:var(--secondary);font-size:14px}
-nav{overflow-y:auto;overscroll-behavior:contain;min-height:0;-webkit-overflow-scrolling:touch;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;align-content:start;padding:4px}
-nav h3{grid-column:1/-1;display:flex;align-items:center;margin:0;height:28px;padding:0 6px;color:var(--blue);font-size:15px;letter-spacing:-.02em}
-nav button{display:flex;align-items:center;text-align:left;min-width:0;height:44px;min-height:44px;padding:0 6px;font-size:15px;line-height:1.25;letter-spacing:-.035em;border:1px solid var(--line);border-radius:6px}
-nav button span:last-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.num{flex:none;margin-right:6px;color:var(--secondary);font:600 11px/1.3 Consolas,monospace;letter-spacing:0}
+aside h2{font-size:21px;letter-spacing:-.03em;background:#fff}
+#count{font-weight:600;color:var(--secondary);font-size:17px}
+nav{overflow-y:auto;overscroll-behavior:contain;min-height:0;-webkit-overflow-scrolling:touch;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:7px;align-content:start;padding:7px}
+nav h3{grid-column:1/-1;display:flex;align-items:center;margin:0;height:34px;padding:0 6px;color:var(--blue);font-size:19px;letter-spacing:-.02em}
+nav button{display:flex;align-items:center;text-align:left;min-width:0;height:66px;min-height:66px;padding:0 9px;font-size:21px;font-weight:700;line-height:1.2;letter-spacing:-.035em;border:1px solid #bccada;border-radius:9px}
+nav button span:last-child{min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+.num{flex:none;margin-right:6px;color:var(--secondary);font:700 14px/1.3 Consolas,monospace;letter-spacing:0}
 nav button[aria-current=true]{background:var(--blue);color:white;border-color:var(--blue)}
 nav button[aria-current=true] .num{color:white}
+nav button.favorite:not([aria-current=true]){background:#fff2c9;border-color:#c69419;color:#503400}
 nav button.off{color:#697688;background:#e6e9ef}
 nav button.off[aria-current=true]{box-shadow:inset 3px 0 var(--secondary);border-color:var(--secondary);color:#3d4859}
 nav button.off .num{color:#666f7c}
@@ -266,7 +278,10 @@ nav button.off .num{color:#666f7c}
 .wide #screen,.wide #stage{height:100%;width:100%}
 .wide header,.wide aside,.wide footer{display:none}
 .wide #touch{display:block}
-@media(max-width:1000px){nav button{font-size:14px;padding:0 5px}.num{margin-right:4px}#mode{display:none}}
+@media(max-width:1200px){#mode{display:none}}
+@media(max-width:1050px){nav button{font-size:19px;padding:0 7px}.num{margin-right:6px}}
+@media(max-width:920px){nav button{font-size:18px;padding:0 5px}.num{display:none}}
+@media(max-width:740px){nav button{font-size:16px}footer button span{display:none}footer svg{margin:0}}
 @media(max-width:840px){footer button{padding:0 6px;font-size:14px}#openSource{font-size:14px;padding:0 4px}.num{display:none}}
 @media(orientation:portrait){#tv{display:flex;flex-direction:column}#screen{flex:none}#stage{flex:none;height:56.25vw}aside{flex:1;border:0;border-top:1px solid var(--line)}#air{display:none}}
 @media(max-width:600px){footer button span{display:none}footer svg{margin:0}h1{font-size:17px}#air{font-size:12px}}
@@ -537,7 +552,7 @@ THE SOFTWARE.
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const channels=JSON.parse($('channels').textContent);
+const channels=JSON.parse($('channels').textContent).filter(c=>!c.removed);
 const isYoutube=c=>c.type==='youtube';
 const storageKey=c=>isYoutube(c)?'youtube:'+c.channelId:c.name;
 const openSource=$('openSource'),mode=$('mode');
@@ -557,10 +572,11 @@ const firstYoutube=channels.findIndex(isYoutube);
 const buttons=channels.map(function(c,i){
  if(i===firstYoutube){
   const heading=document.createElement('h3');
-  heading.textContent='유튜브 24시간';$('list').appendChild(heading);
+  heading.textContent='유튜브';$('list').appendChild(heading);
  }
  const b=document.createElement('button'),num=document.createElement('span'),label=document.createElement('span');
  b.className=c.disabled?'off':'';
+ if(c.priority)b.classList.add('favorite');
  num.className='num';num.setAttribute('aria-hidden','true');num.textContent=('0'+(i+1)).slice(-2);
  label.textContent=c.name;b.title=c.name;b.appendChild(num);b.appendChild(label);
  b.setAttribute('aria-label',(isYoutube(c)?'유튜브 ':'')+c.name+(c.disabled?' 방송 없음':''));
@@ -618,6 +634,9 @@ function loadYoutube(){
  });
  return apiPromise;
 }
+function noCaptions(p){
+ try{if(p&&p.unloadModule)p.unloadModule('captions')}catch(e){}
+}
 function embedYoutube(c,liveVideo){
  const id=seq,f=document.createElement('iframe');frame=f;
  const path=liveVideo?liveVideo+'?':c.mode==='live'?'live_stream?channel='+c.channelId+'&':'videoseries?list=UU'+c.channelId.slice(2)+'&';
@@ -628,17 +647,26 @@ function embedYoutube(c,liveVideo){
  f.onerror=()=>{if(id===seq)off()};
  media.appendChild(f);
  let skips=0;
+ function fallbackVideo(){
+  if(id!==seq)return;
+  if(liveVideo||!c.backupVideo){off();return}
+  clean();setState(false,'다른 영상 연결 중');embedYoutube(c,c.backupVideo);
+ }
  function waitForVideo(){
   clearTimeout(watchdog);
-  watchdog=setTimeout(()=>{if(id===seq&&!playing)setState(false,'새 탭에서 재생 가능')},22000);
+  watchdog=setTimeout(()=>{
+   if(id!==seq||playing)return;
+   if(c.backupVideo&&!liveVideo)fallbackVideo();
+   else setState(false,'새 탭에서 재생 가능');
+  },22000);
  }
  function failed(event){
   if(id!==seq)return;
-  if(skips>=10){off();return}
+  if(skips>=10||liveVideo){fallbackVideo();return}
   skips++;
   setState(false,'다음 영상 '+skips+'/10');
   waitForVideo();
-  try{event.target.nextVideo()}catch(e){if(c.mode!=='live'){off();return}}
+  try{event.target.nextVideo()}catch(e){if(c.mode!=='live'){fallbackVideo();return}}
   if(c.mode==='live'){
    // A live player has no next item. The app can verify the official current broadcast.
    if(liveVideo||!new URLSearchParams(location.search).has('app')){off();return}
@@ -658,17 +686,19 @@ function embedYoutube(c,liveVideo){
    onReady(event){
     if(id!==seq)return;
     const p=event.target;
+    noCaptions(p);
     if(muted)p.mute();else p.unMute();
     p.playVideo();
    },
+   onApiChange(event){if(id===seq)noCaptions(event.target)},
    onStateChange(event){
     if(id!==seq)return;
-    if(event.data===1){clearTimeout(watchdog);setState(true,'재생 중');touch.hidden=false}
+    if(event.data===1){noCaptions(event.target);clearTimeout(watchdog);setState(true,'재생 중');touch.hidden=false}
     if(event.data===2){clearTimeout(watchdog);setState(false,'일시정지');touch.hidden=true}
     if(event.data===3)setState(false,'불러오는 중');
     if(event.data===0){setState(false,'재생 종료');touch.hidden=true}
    },
-   onAutoplayBlocked(){if(id===seq){touch.hidden=true;setState(false,'재생 대기')}},
+   onAutoplayBlocked(){if(id===seq){clearTimeout(watchdog);touch.hidden=true;setState(false,'재생 대기')}},
    onError:failed
   }});
  }).catch(()=>{if(id===seq)setState(false,'외부 플레이어')});
@@ -734,11 +764,12 @@ window.addEventListener('message',function(e){
   // The connection is ready. A provider intro or a required user gesture can exceed 24s.
   clearTimeout(watchdog);clearInterval(listen);
   if(!playing)setState(false,'재생 준비');
+  command('unloadModule',['captions']);
   command('addEventListener',['onError']);command('addEventListener',['onStateChange']);
   command(muted?'mute':'unMute');command('playVideo');
  }
  const state=data.event==='onStateChange'?data.info:data.info&&data.info.playerState;
- if(state===1){clearTimeout(watchdog);clearInterval(listen);setState(true,'재생 중');touch.hidden=false}
+ if(state===1){command('unloadModule',['captions']);clearTimeout(watchdog);clearInterval(listen);setState(true,'재생 중');touch.hidden=false}
  if(state===2){clearTimeout(watchdog);setState(false,'일시정지');touch.hidden=true}
  if(state===0)off();
 });
@@ -789,7 +820,7 @@ document.addEventListener('keydown',function(e){
  if(e.key==='Escape'&&wide)full();
  if(e.target===stage && (e.key==='Enter'||e.key===' ')){e.preventDefault();togglePlay()}
 });
-volume();select(channels.find(c=>storageKey(c)===saved||(!isYoutube(c)&&c.sourceName===saved))||channels.find(c=>!c.disabled)||channels[0],false);
+volume();select(channels.find(c=>storageKey(c)===saved||(!isYoutube(c)&&(c.sourceName===saved||c.previousName===saved)))||channels.find(c=>c.priority)||channels.find(c=>!c.disabled)||channels[0],false);
 })();
 </script>
 </body>

@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <queries><package android:name="com.netflix.mediaclient" /></queries>
     <application android:label="KoreaTV" android:icon="@drawable/television"
         android:allowBackup="false" android:usesCleartextTraffic="false"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:hardwareAccelerated="true" android:supportsRtl="true">
+        <activity android:name=".Home" android:exported="true" android:label="한국 TV 홈"
+            android:launchMode="singleTask" android:taskAffinity="app.koreatv.player.home"
+            android:excludeFromRecents="true" android:screenOrientation="sensorLandscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.HOME"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
         <activity android:name=".Player" android:exported="true"
             android:configChanges="orientation|keyboardHidden|screenSize|smallestScreenSize"
             android:launchMode="singleTask" android:screenOrientation="sensorLandscape">

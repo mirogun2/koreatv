@@ -415,6 +415,7 @@ def refresh(frames=False, message=None):
                            if changes else "", encoding="utf-8")
     print(f"TV: {len(rows)}, changed: {len(changes)}, disabled: {sum(after[i]['disabled'] for i in positions)}, "
           f"YouTube skipped: {len(after) - len(rows)}")
+    return {source_name(row): reason for row, (_, reason) in zip(rows, outcomes)}
 
 
 def serve():

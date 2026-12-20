@@ -13,12 +13,12 @@ class Tests(unittest.TestCase):
         self.rows = r.load(self.text)
         self.row = dict(self.rows[0], url="https://example.org/old.m3u8", disabled=False)
         self.missing = (False, "HTTP 404")
-        self.page = SimpleNamespace(name=self.row["name"], sources=[])
+        self.page = SimpleNamespace(name=r.source_name(self.row), sources=[])
 
     def test_fixed_keys(self):
         self.assertEqual([row["name"] for row in self.rows if r.is_tv(row)], [
-            "EBS 1TV", "EBS 2TV", "MBC", "SBS", "TVCHOSUN JOY", "tvN D ENT",
-            "Yonhap News TV", "어서와 한국은 처음이지"
+            "EBS 1 교육", "EBS 2 교육", "MBC 실시간", "SBS 실시간", "TV조선 예능", "tvN 예능방송",
+            "연합 뉴스", "어서와 한국은"
         ])
         self.assertEqual(r.replace(self.text, self.rows), self.text)
         self.rows[0]["name"] += "?"
@@ -73,7 +73,7 @@ class Tests(unittest.TestCase):
 
     def test_runner_does_not_override_viewer_on_embed_only_errors(self):
         link = "https://www.youtube-nocookie.com/embed/abcdefghijk"
-        page = SimpleNamespace(name=self.row["name"], sources=[])
+        page = SimpleNamespace(name=r.source_name(self.row), sources=[])
         browser = MagicMock()
         browser.new_page.return_value.evaluate.return_value = 150
         with patch.dict(r.os.environ, {"GITHUB_ACTIONS":"true"}):
@@ -103,9 +103,9 @@ class Tests(unittest.TestCase):
     def test_skip_youtube_even_when_tv_changes(self):
         youtube = [row for row in self.rows if row.get("type") == "youtube"]
         self.assertEqual(len(youtube), 20)
-        self.assertEqual([row["name"] for row in youtube if row["mode"]=="live"], ["YTN", "연합뉴스TV"])
+        self.assertEqual([row["name"] for row in youtube if row["mode"]=="live"], ["YTN 뉴스", "연합뉴스TV"])
         self.assertEqual([youtube[i]["name"] for i in (0,7,16)], [
-            "나는 자연인이다", "옛능 (MBC 옛날 예능)", "빽능 (SBS 옛날 예능)"
+            "나는 자연인이다", "MBC 옛날예능", "SBS 옛날예능"
         ])
         self.assertEqual(len({row["channelId"] for row in youtube}), len(youtube))
         for row in youtube:
@@ -113,7 +113,7 @@ class Tests(unittest.TestCase):
             self.assertIn(row["mode"], ("playlist", "live"))
             self.assertTrue(row["fallbackUrl"].startswith("https://www.youtube.com/"))
         # Deliberately share a name and put YouTube entries on both sides of the TV row.
-        tv = dict(self.row, name=youtube[0]["name"], title=youtube[0]["name"] + r.SUFFIX)
+        tv = dict(self.row, sourceName=youtube[0]["name"], name=youtube[0]["name"], title=youtube[0]["name"] + r.SUFFIX)
         mixed = [youtube[0], tv, *youtube[1:]]
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "mixed.html"
