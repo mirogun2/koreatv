@@ -102,9 +102,10 @@ class Tests(unittest.TestCase):
 
     def test_skip_youtube_even_when_tv_changes(self):
         youtube = [row for row in self.rows if row.get("type") == "youtube"]
-        self.assertEqual(len(youtube), 20)
+        self.assertEqual(len(youtube), 19)
+        self.assertEqual([row["name"] for row in youtube[:2]], ["나는 자연인이다", "KBS 교양"])
         self.assertEqual([row["name"] for row in youtube if row["mode"]=="live"], ["YTN 뉴스", "연합뉴스TV"])
-        self.assertEqual([youtube[i]["name"] for i in (0,7,16)], [
+        self.assertEqual([youtube[i]["name"] for i in (0,6,15)], [
             "나는 자연인이다", "MBC 옛날예능", "SBS 옛날예능"
         ])
         self.assertEqual(len({row["channelId"] for row in youtube}), len(youtube))

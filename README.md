@@ -7,7 +7,7 @@
 - 처음부터 소리가 켜집니다. 화면 아래 오른쪽 **음소거**를 누르면 소리가 꺼집니다. 다시 들으려면 같은 자리에 있는 **소리 켜기**를 누르세요. 영상을 멈춘 상태에서도 소리를 켜고 끌 수 있습니다. 브라우저에서 자동 재생이 차단되면 **재생하기**를 누르세요. 유튜브 자동 자막은 끄지만 영상에 들어 있는 자막은 그대로 보입니다.
 - 작은 화면에서 영상을 한 번 누르면 멈추고, 다시 누르면 이어서 재생합니다. 영상 아래 큰 버튼으로도 조작할 수 있습니다. 재생 중에는 파란색 **정지하기**, 멈췄을 때는 노란색 **재생하기**가 보입니다.
 - 화면을 키우려면 영상을 빠르게 두 번 누르거나 아래쪽 **두 번 눌러 전체화면** 문구를 누르세요. 전체화면에서 한 번 누르면 목록으로 돌아옵니다. 외부 재생이 제한된 영상은 채널명 옆 **새 탭으로 열기**를 누르세요.
-- TV 8개와 유튜브 20개를 관리합니다. 반복해서 재생이 막힌 TV Garden의 연합 뉴스는 목록에서 뺐습니다. 유튜브 **연합뉴스TV**를 이용하세요. 현재 표시되는 채널은 27개입니다.
+- TV 8개와 유튜브 19개를 관리합니다. 반복해서 재생이 막힌 TV Garden의 연합 뉴스는 목록에서 뺐습니다. 유튜브 **연합뉴스TV**를 이용하세요. 현재 표시되는 채널은 26개입니다.
 
 ## 홈 화면 관리
 
@@ -63,7 +63,6 @@ py -3.13 -B -X utf8 scripts\refresh.py --serve
 | 채널명 | UC ID | mode |
 | --- | --- | --- |
 | [나는 자연인이다](https://www.youtube.com/@Jayeonin_MBN) | `UCLtOnhCSyMjJHVrHu8C0niQ` | playlist |
-| [농사 이야기](https://www.youtube.com/@mosire_Local) | `UCmW283zhPSQRrzMYff_ldig` | playlist |
 | [KBS 교양](https://www.youtube.com/@KBSLife) | `UCHlSeJxRIXZWMARC2oMwmcQ` | playlist |
 | [SBS 교양](https://www.youtube.com/@sbs_dali) | `UCPx-7AKiN1Z_qEVKhLQ5pAw` | playlist |
 | [MBC 오분순삭](https://www.youtube.com/@5minstealer) | `UC9idb-NIhZrI6wkPesc3MUg` | playlist |
@@ -83,7 +82,7 @@ py -3.13 -B -X utf8 scripts\refresh.py --serve
 | [YTN 뉴스](https://www.youtube.com/@ytnnews24/live) | `UChlgI3UHCOnwUGzWzbJ3H5w` | live |
 | [연합뉴스TV](https://www.youtube.com/@yonhapnewstv23/live) | `UCTHCOPwqNfZ0uiKOvFyhGwg` | live |
 
-- **playlist** 18개는 채널 ID의 UC를 UU로 바꿔 전체 업로드 재생목록을 엽니다. **live** 2개는 UC ID로 실시간 방송을 엽니다.
+- **playlist** 17개는 채널 ID의 UC를 UU로 바꿔 전체 업로드 재생목록을 엽니다. **live** 2개는 UC ID로 실시간 방송을 엽니다.
 - [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference)에서 오류 101·150 등을 받으면 `nextVideo()`로 같은 재생목록의 다음 영상을 시도합니다. 한 번 채널을 선택할 때마다 최대 10회까지 건너뜁니다.
 - 다음 영상이 없는 실시간 채널에서 오류가 나면 Android 앱이 방송사의 공식 `/live` 페이지를 확인합니다. 채널 ID가 일치하고 현재 생방송 중이며 외부 재생이 허용된 영상만 같은 플레이어에서 다시 엽니다. 확인하지 못했을 때나 웹에서 실시간 재생이 막혔을 때는 **새 탭으로 열기**를 누르세요. 웹에서 재생이 막힌 영상은 앱과 재생 결과가 다를 수 있습니다.
 - TV는 표시명, 유튜브는 채널 ID로 마지막 선택을 기억합니다. 이전 TV 채널명으로 저장해 둔 기록도 복원합니다.
