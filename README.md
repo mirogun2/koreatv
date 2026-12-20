@@ -1,10 +1,11 @@
 # 한국 TV
 
-태블릿을 가로로 두고 [한국 TV](https://mirogun2.github.io/koreatv/koreatv.html)를 엽니다. 오른쪽 목록을 아래로 내리면 TV 채널에 이어 **유튜브 24시간**이 나옵니다. 같은 브라우저에서 다시 열면 마지막으로 본 채널이 선택됩니다.
+태블릿에서 **KoreaTV** 앱이나 [시청 페이지](https://mirogun2.github.io/koreatv/koreatv.html)를 여세요. 왼쪽 70%는 영상, 오른쪽 30%는 두 열로 된 채널 목록입니다. 목록에는 TV 8개와 유튜브 20개가 있습니다. 제목이 긴 버튼을 누르면 화면 위에 전체 이름이 나옵니다.
 
-- **TV**는 처음에 음소거 상태입니다. **소리 켜기**를 누르면 소리가 납니다. 영상을 두 번 누르거나 **전체화면**을 누르면 화면이 커집니다. 확대된 화면을 한 번 누르면 목록으로 돌아옵니다.
-- **유튜브**는 영상 안에서 재생과 음량을 조절합니다. 영상 안의 터치는 유튜브가 처리하므로 목록을 숨기려면 화면 아래 **전체화면**을 누르세요. 확대한 화면을 한 번 누르면 목록이 다시 나타납니다.
-- Android 8 태블릿의 Firefox에서 자동 재생이 멈추면 영상 안의 재생 버튼을 누르세요. 외부 재생이 제한되거나 uBlock Origin 설정에 따라 플레이어가 보이지 않으면 채널명 옆 **새 탭으로 열기**를 누르세요. 원본 유튜브 채널이나 실시간 방송 페이지가 새 탭에서 열립니다.
+- 처음에는 음소거 상태입니다. **소리 켜기**를 누르면 소리가 납니다. 같은 기기와 브라우저에서 다시 열면 마지막 채널로 돌아갑니다.
+- 재생 중에 영상을 두 번 누르거나 아래 **전체화면**을 누르세요. 한 번 더 누르면 목록으로 돌아옵니다.
+- 유튜브가 외부 재생을 허용하지 않으면 아래 **새 탭으로 열기**를 누르세요. 앱에서는 기기의 외부 브라우저나 유튜브 앱으로 연결됩니다.
+- 회색 TV 버튼은 지금 재생할 수 없는 채널입니다. 선택하면 **방송 없음**이 표시됩니다.
 
 ## PC에서 열기
 
@@ -29,28 +30,28 @@ py -3.13 -B -X utf8 scripts\refresh.py --serve
 | [SBS](https://tvgarden.world/tv/kr/hI9SMCGhwuM1Tn) | 예 · HLS | HEAD·GET 200, M3U8 본문 및 Chrome 영상 재생 확인 |
 | [TVCHOSUN JOY](https://tvgarden.world/tv/kr/qfMepn6hwcvIUS) | 아니요 · iframe | TV Garden에서 확인한 영상 전용 iframe으로 Chrome 재생 확인 |
 | [tvN D ENT](https://tvgarden.world/tv/kr/ALMRp6hUXQ2Vmy) | 아니요 · iframe | TV Garden에서 확인한 영상 전용 iframe으로 Chrome 재생 확인 |
-| [Yonhap News TV](https://tvgarden.world/tv/kr/Waq68sXpLCovwO) | 아니요 · iframe | 외부 재생 오류 150으로 숨김, 자동 재검사 대상 |
+| [Yonhap News TV](https://tvgarden.world/tv/kr/Waq68sXpLCovwO) | 아니요 · iframe | 외부 재생 오류 150으로 비활성, 자동 재검사 대상 |
 | [어서와 한국은 처음이지](https://tvgarden.world/tv/kr/DtgYVbjB754i8Q) | 아니요 · iframe | TV Garden에서 확인한 영상 전용 iframe으로 Chrome 재생 확인 |
 
 - 3번 MBC의 원본은 대전 MBC(`HLCQ-DTV`), 4번 SBS의 원본은 울산방송(`HLDP-DTV`)입니다. 자동 갱신은 화면 표시명(`name`)과 별도로 보관한 원본명(`sourceName`)으로 해당 방송을 찾습니다. 다른 채널은 표시명과 원본명이 같습니다.
 - [iptv-org 채널 정보](https://iptv-org.github.io/api/channels.json)에서 국가가 KR인 채널명을 정확히 대조한 뒤 [스트림 정보](https://iptv-org.github.io/api/streams.json)의 채널 ID를 연결합니다. 스트림 제목이 지역 방송사명으로 다르게 적힌 경우에도 채널 이름을 바꾸지 않습니다.
-- TV Garden 원본 8개 중 Yonhap News TV는 비활성 상태로 복원했습니다. 재생할 수 없는 TV 채널은 목록에서 숨기고 다음 검사에서 복구되면 다시 표시합니다. 유튜브의 연합뉴스TV와는 별도로 관리합니다.
+- TV Garden 원본 8개 중 Yonhap News TV는 비활성 상태로 복원했습니다. 재생할 수 없는 TV 채널은 목록에 회색으로 남기고 복구되면 다시 활성화합니다. 유튜브의 연합뉴스TV와는 별도로 관리합니다.
 - 화면 자체에 광고나 지구본을 넣지 않았습니다. 외부 영상의 자체 안내와 광고는 해당 제공자가 관리합니다. 직링크 재생 실패 시 또는 파일 주소로 iframe 채널을 열 때는 TV Garden 원본을 대신 표시하므로 그 사이트의 화면과 재생 버튼이 보일 수 있습니다. 이 경우 플레이어 안에서 재생을 눌러야 할 수 있습니다. 다른 도메인의 원본 페이지 내부 오류는 바깥 화면에서 모두 감지할 수 없습니다.
 
 ## 유튜브 24시간
 
-요청한 주소 20개 중 17개에서 채널 ID를 확인했습니다. 채널 페이지는 HTML의 채널 메타데이터에서, 실시간 페이지는 영상 소유자 정보에서 ID를 읽었습니다. 아래 표에서 채널명을 누르면 원본 페이지로 이동합니다. HTTP 404가 반환된 세 주소는 ID를 확인할 수 없어 시청 목록에서 제외했습니다.
+공식 채널 페이지의 HTML에서 채널 ID를 확인했습니다. 실시간 채널은 영상 소유자 정보를 대조했습니다. ‘옛능’은 [MBC 옛능 영상](https://www.youtube.com/watch?v=KnaYcKbN50k)을 제공하는 MBC 공식 예능 아카이브 **올끌(All of MBClassic)**에 연결합니다.
 
 | 채널명 | UC ID | mode |
 | --- | --- | --- |
-| [나는 자연인이다](https://www.youtube.com/c/나는자연인) | 확인 불가 (HTTP 404) | playlist |
+| [나는 자연인이다](https://www.youtube.com/@Jayeonin_MBN) | `UCLtOnhCSyMjJHVrHu8C0niQ` | playlist |
 | [농부 농사이야기 모시레](https://www.youtube.com/@mosire_Local) | `UCmW283zhPSQRrzMYff_ldig` | playlist |
 | [KBS 교양](https://www.youtube.com/@KBSLife) | `UCHlSeJxRIXZWMARC2oMwmcQ` | playlist |
 | [달리 (SBS DALI)](https://www.youtube.com/@sbs_dali) | `UCPx-7AKiN1Z_qEVKhLQ5pAw` | playlist |
 | [오분순삭](https://www.youtube.com/@5minstealer) | `UC9idb-NIhZrI6wkPesc3MUg` | playlist |
 | [엠뚜루마뚜루](https://www.youtube.com/@MBC_officialchannel) | `UCiwQRG2sCcfjKkgxMEdJGPg` | playlist |
 | [MBCentertainment](https://www.youtube.com/@MBCentertainment) | `UCiBr0bK06imaMbLc8sAEz0A` | playlist |
-| [옛능 (MBC 옛날 예능)](https://www.youtube.com/@MBColdent) | 확인 불가 (HTTP 404) | playlist |
+| [옛능 (MBC 옛날 예능)](https://www.youtube.com/@MBCentertainment_classic) | `UChY4PXxJI0aJYsGT1X6INWA` | playlist |
 | [tvN Joy](https://www.youtube.com/@tvNJoy_official) | `UC78PMQprrZTbU0IlMDsYZPw` | playlist |
 | [디글 (Diggle)](https://www.youtube.com/@Diggle) | `UCWYzc_p0GgfCepIWDHGFmEg` | playlist |
 | [tvN D ENT](https://www.youtube.com/@tvNDENT) | `UCsRIHt5FkbGc6cQtCxt-ufA` | playlist |
@@ -59,13 +60,31 @@ py -3.13 -B -X utf8 scripts\refresh.py --serve
 | [KBS Entertain](https://www.youtube.com/@KBSEnt) | `UCK1sVuXaDvJeNwl9noN5nOA` | playlist |
 | [KBS Drama](https://www.youtube.com/KBSdrama) | `UChpjIaEgwtDZtmWEkzFulSA` | playlist |
 | [SBS Catch](https://www.youtube.com/@sbscatch) | `UC3re3ueOE_6VZK85zlEUWFA` | playlist |
-| [빽능 (SBS 옛날 예능)](https://www.youtube.com/@SBSoldent) | 확인 불가 (HTTP 404) | playlist |
+| [빽능 (SBS 옛날 예능)](https://www.youtube.com/@BBACKENT) | `UCvRIeQeTZDHRcqVZRu0XBug` | playlist |
 | [MBN Entertainment](https://www.youtube.com/@MBNentertainment) | `UCNpirWAcUohKojMB_8eLWFA` | playlist |
 | [YTN](https://www.youtube.com/@ytnnews24/live) | `UChlgI3UHCOnwUGzWzbJ3H5w` | live |
 | [연합뉴스TV](https://www.youtube.com/@yonhapnewstv23/live) | `UCTHCOPwqNfZ0uiKOvFyhGwg` | live |
 
-- **playlist** 15개는 채널 ID의 앞 두 글자를 UC에서 UU로 바꿔 전체 업로드 재생목록을 엽니다. **live** 2개는 UC ID로 실시간 방송을 엽니다. 채널 ID가 정확해도 방송사나 영상에 따라 외부 재생이 제한될 수 있습니다.
-- 같은 이름의 tvN D ENT가 두 곳에 있습니다. 마지막으로 본 TV 채널은 기존 이름으로, 유튜브 채널은 ID 앞에 'youtube:'를 붙여 저장합니다.
+- **playlist** 18개는 채널 ID의 UC를 UU로 바꿔 전체 업로드 재생목록을 엽니다. **live** 2개는 UC ID로 실시간 방송을 엽니다.
+- [YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference)에서 오류 101·150 등을 받으면 `nextVideo()`로 같은 채널의 다음 영상을 시도합니다. 채널을 선택할 때마다 최대 10회까지 건너뜁니다. 재생목록이 끝났거나 실시간 방송에 다음 영상이 없으면 원본 페이지를 열어 확인하세요.
+- TV는 표시명, 유튜브는 채널 ID로 마지막 선택을 기억합니다. 이름이 같은 tvN D ENT 두 항목도 구분합니다.
+
+## Android 앱
+
+[android-app](android-app)은 최소 Android 8.0(API 26), 대상 API 34로 빌드한 가로 전용 WebView 앱입니다. 화면을 켜 둔 상태로 상태 표시줄과 내비게이션 바를 숨깁니다. GitHub Pages를 불러오지 못하면 APK에 포함한 같은 버전의 HTML을 엽니다. 영상 재생에는 인터넷이 필요합니다.
+
+JDK 17, Gradle 8.9, Android SDK Platform 34, Build Tools 35.0.0과 platform-tools를 준비하고 JAVA_HOME과 ANDROID_HOME을 설정합니다. 저장소 루트에서 다음 명령으로 디버그 APK를 빌드하고 설치합니다.
+
+```powershell
+gradle -p android-app :app:assembleDebug
+adb devices
+adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n app.koreatv.player/.Player
+```
+
+기존 앱을 업데이트할 때는 기존 설치본과 같은 서명이 필요합니다. 일반 Gradle 디버그 서명으로 빌드한 파일과 기존 기기용 서명이 다를 수 있습니다. APK와 서명 자료, 기기 로그는 저장소에 포함하지 않습니다.
+
+앱은 광고 도메인과 유튜브의 광고 요청 경로를 검사합니다. 광고 표시가 감지되면 해당 영상만 음소거하고 16배속 재생과 건너뛰기를 시도합니다. 광고가 끝나면 원래 음소거 상태와 재생 속도를 복원합니다. 최신 WebView에서는 문서 시작 시 감지 코드를 실행합니다. 이 기능이 없는 구형 WebView에서는 공개 임베드 플레이어 스크립트를 로드할 때 앱 내부에서 감지 코드를 함께 실행합니다. 유튜브의 화면 구조나 광고 방식이 바뀌면 일부 광고가 남을 수 있습니다.
 
 ## 갱신과 검증
 

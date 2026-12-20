@@ -1,0 +1,34 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+android {
+    namespace 'app.koreatv.player'
+    compileSdk 34
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'app.koreatv.player'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '2.0'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/player'))
+}
+
+def copyPlayer = tasks.register('copyPlayer', Sync) {
+    from rootProject.file('../koreatv.html')
+    into layout.buildDirectory.dir('generated/player')
+}
+tasks.named('preBuild').configure { dependsOn copyPlayer }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.10.0'
+}

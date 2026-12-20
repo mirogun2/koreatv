@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>한국 TV</title>
+<script>window.loadKoreaTVVersion=2;</script>
 <script id="channels" type="application/json">
 [
   {
@@ -74,6 +75,13 @@
     "disabled": false
   },
   {
+    "name": "나는 자연인이다",
+    "type": "youtube",
+    "channelId": "UCLtOnhCSyMjJHVrHu8C0niQ",
+    "mode": "playlist",
+    "fallbackUrl": "https://www.youtube.com/@Jayeonin_MBN"
+  },
+  {
     "name": "농부 농사이야기 모시레",
     "type": "youtube",
     "channelId": "UCmW283zhPSQRrzMYff_ldig",
@@ -114,6 +122,13 @@
     "channelId": "UCiBr0bK06imaMbLc8sAEz0A",
     "mode": "playlist",
     "fallbackUrl": "https://www.youtube.com/@MBCentertainment"
+  },
+  {
+    "name": "옛능 (MBC 옛날 예능)",
+    "type": "youtube",
+    "channelId": "UChY4PXxJI0aJYsGT1X6INWA",
+    "mode": "playlist",
+    "fallbackUrl": "https://www.youtube.com/@MBCentertainment_classic"
   },
   {
     "name": "tvN Joy",
@@ -172,6 +187,13 @@
     "fallbackUrl": "https://www.youtube.com/@sbscatch"
   },
   {
+    "name": "빽능 (SBS 옛날 예능)",
+    "type": "youtube",
+    "channelId": "UCvRIeQeTZDHRcqVZRu0XBug",
+    "mode": "playlist",
+    "fallbackUrl": "https://www.youtube.com/@BBACKENT"
+  },
+  {
     "name": "MBN Entertainment",
     "type": "youtube",
     "channelId": "UCNpirWAcUohKojMB_8eLWFA",
@@ -207,50 +229,47 @@ svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 #tv{width:100%;height:100%;display:grid;grid-template-columns:70% 30%;grid-template-rows:1fr}
 #screen{display:flex;flex-direction:column;min-height:0;min-width:0}
 header,aside h2,footer{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-header,aside h2{height:62px;height:clamp(62px,10vh,92px);padding:0 2vw;border-bottom:1px solid var(--line);margin:0}
-h1{font-size:clamp(26px,3.3vw,46px);letter-spacing:-.035em;margin:0;line-height:1.12;overflow-wrap:anywhere}
-#air{display:flex;flex-shrink:0;align-items:center;white-space:nowrap;gap:8px;font-size:16px;color:var(--secondary);font-weight:600}
-#air:before{content:"";border-radius:50%;width:10px;height:10px;background:#91a2b8}
+header,aside h2{height:36px;padding:0 13px;border-bottom:1px solid var(--line);margin:0}
+h1{font-size:20px;letter-spacing:-.035em;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#air{display:flex;flex-shrink:0;align-items:center;margin-left:8px;white-space:nowrap;font-size:13px;color:var(--secondary);font-weight:600}
+#air:before{content:"";border-radius:50%;width:8px;height:8px;background:#91a2b8;margin-right:5px}
 #air.playing:before{background:#e23e3e}
-#openSource{flex:none;min-height:48px;padding:0 14px;margin-left:12px;align-items:center;border:1px solid var(--blue);border-radius:9px;font-size:18px;font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap;touch-action:manipulation}
+#openSource{flex:none;min-height:48px;padding:0 10px;margin-left:6px;align-items:center;font-size:15px;font-weight:600;color:var(--blue);text-decoration:none;white-space:nowrap;touch-action:manipulation}
 #openSource:not([hidden]){display:inline-flex}
 #openSource:hover{background:var(--light)}
-.youtube header{justify-content:flex-start}
-.youtube h1{min-width:0;font-size:24px;font-size:clamp(22px,3.2vw,46px);overflow-wrap:break-word}
-.youtube #air,.youtube #play,.youtube #sound{display:none}
-#mode{font-size:18px;color:var(--secondary);padding-left:1vw}
+#mode{font-size:13px;color:var(--secondary);padding-left:6px;white-space:nowrap}
 #stage{position:relative;background:#000;flex:1;min-height:0;overflow:hidden;color:white;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #picture{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100%;height:100%;overflow:hidden}
 video,iframe,#touch,#message{width:100%;height:100%;position:absolute;inset:0;top:0;left:0;border:0;display:block}
 video{object-fit:contain}
-#message{display:flex;align-items:center;justify-content:center;background:#000;color:white;font-size:clamp(26px,3vw,42px);font-weight:600;pointer-events:none}
+#message{display:flex;align-items:center;justify-content:center;background:#000;color:white;font-size:26px;font-size:clamp(26px,3vw,42px);font-weight:600;pointer-events:none}
 #message:empty,#touch[hidden]{display:none}
 #touch{touch-action:manipulation}
-footer{min-height:62px;padding:4px 1vw;gap:2px}
-footer button{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:clamp(16px,1.65vw,22px);padding:0 14px;border-radius:9px}
+footer{height:50px;padding:0 5px}
+footer button{display:inline-flex;align-items:center;justify-content:center;font-size:16px;padding:0 10px;border-radius:8px;min-height:48px;min-width:48px;white-space:nowrap}
+footer svg{margin-right:6px;width:23px;height:23px}
 #expand{margin-left:auto}
-aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
-aside h2{font-size:clamp(22px,2vw,29px);letter-spacing:-.04em}
-#count{font-weight:500;color:var(--secondary);font-size:18px}
-nav{overflow-y:auto;overscroll-behavior:contain;min-height:0;-webkit-overflow-scrolling:touch;flex:1;display:flex;flex-direction:column}
-nav h3{margin:0;flex:none;padding:14px 1.5vw;background:var(--light);border-bottom:1px solid var(--line);color:var(--blue);font-size:20px;letter-spacing:-.03em}
-nav button{position:relative;text-align:left;min-height:68px;flex:1 0 auto;width:100%;padding:14px 1.5vw;font-size:24px;font-size:clamp(24px,2.05vw,32px);line-height:1.28;letter-spacing:-.03em;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1.2vw;word-break:keep-all;overflow-wrap:anywhere}
-nav button span:last-child{min-width:0;overflow-wrap:break-word}
-nav button:last-child{border-bottom:0}
-.num{flex:none;display:inline-flex;width:28px;justify-content:center;color:var(--secondary);font:600 18px/1.3 Consolas,monospace;letter-spacing:0}
-nav button[aria-current=true]{background:var(--blue);color:white}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0;background:#f4f6fa}
+aside h2{font-size:16px;letter-spacing:-.03em;background:#fff}
+#count{font-weight:500;color:var(--secondary);font-size:14px}
+nav{overflow-y:auto;overscroll-behavior:contain;min-height:0;-webkit-overflow-scrolling:touch;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:4px;align-content:start;padding:4px}
+nav h3{grid-column:1/-1;display:flex;align-items:center;margin:0;height:28px;padding:0 6px;color:var(--blue);font-size:15px;letter-spacing:-.02em}
+nav button{display:flex;align-items:center;text-align:left;min-width:0;height:44px;min-height:44px;padding:0 6px;font-size:15px;line-height:1.25;letter-spacing:-.035em;border:1px solid var(--line);border-radius:6px}
+nav button span:last-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.num{flex:none;margin-right:6px;color:var(--secondary);font:600 11px/1.3 Consolas,monospace;letter-spacing:0}
+nav button[aria-current=true]{background:var(--blue);color:white;border-color:var(--blue)}
 nav button[aria-current=true] .num{color:white}
-nav button.off{color:#666f7c;background:#edf0f3}
-nav button.off[aria-current=true]{background:#d4dbe4;box-shadow:inset 6px 0 var(--secondary);color:#3d4859}
+nav button.off{color:#697688;background:#e6e9ef}
+nav button.off[aria-current=true]{box-shadow:inset 3px 0 var(--secondary);border-color:var(--secondary);color:#3d4859}
 nav button.off .num{color:#666f7c}
 #tv.wide{display:block;position:fixed;inset:0;top:0;left:0;z-index:10;width:100vw;height:100%;background:#000}
 .wide #screen,.wide #stage{height:100%;width:100%}
 .wide header,.wide aside,.wide footer{display:none}
 .wide #touch{display:block}
-@media(max-height:520px) and (orientation:landscape){header,aside h2{height:55px}footer{min-height:52px;padding:0}footer button{padding:0 9px}#air{font-size:14px}nav button{padding:10px 1vw}}
-@media(orientation:portrait){#tv{display:flex;flex-direction:column}#screen{flex:none}#stage{flex:none;height:56.25vw}aside{flex:1;border:0;border-top:1px solid var(--line)}aside h2{height:50px}header,aside h2,nav button{padding-left:18px;padding-right:18px}nav button{gap:16px}footer button{padding:0 7px;gap:6px}#air{display:none}}
-@media(max-width:480px){footer button span{font-size:15px}footer button{padding:0 6px}footer svg{width:22px}}
-@media(max-width:600px){.youtube h1{font-size:19px}#openSource{font-size:16px;padding:0 8px;margin-left:6px}#mode{font-size:16px}}
+@media(max-width:1000px){nav button{font-size:14px;padding:0 5px}.num{margin-right:4px}#mode{display:none}}
+@media(max-width:840px){footer button{padding:0 6px;font-size:14px}#openSource{font-size:14px;padding:0 4px}.num{display:none}}
+@media(orientation:portrait){#tv{display:flex;flex-direction:column}#screen{flex:none}#stage{flex:none;height:56.25vw}aside{flex:1;border:0;border-top:1px solid var(--line)}#air{display:none}}
+@media(max-width:600px){footer button span{display:none}footer svg{margin:0}h1{font-size:17px}#air{font-size:12px}}
 </style>
 </head>
 <body>
@@ -258,7 +277,6 @@ nav button.off .num{color:#666f7c}
  <section id="screen" aria-label="TV 시청">
   <header>
    <h1 id="title"></h1>
-   <a id="openSource" target="_blank" rel="noopener" hidden>새 탭으로 열기</a>
    <span id="air" aria-live="polite"></span>
   </header>
   <div id="stage" tabindex="0" aria-label="두 번 누르면 전체화면, 전체화면에서 한 번 누르면 목록으로 돌아갑니다">
@@ -267,6 +285,7 @@ nav button.off .num{color:#666f7c}
    <div id="message" role="status"></div>
   </div>
   <footer>
+   <a id="openSource" target="_blank" rel="noopener" hidden>새 탭으로 열기</a>
    <span id="mode" hidden></span>
    <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M6 4L20 12 6 20Z" fill="currentColor"/></svg><span>재생</span></button>
    <button id="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="soundIcon" d="M16 9L22 15M22 9L16 15"/></svg><span>소리 켜기</span></button>
@@ -518,7 +537,7 @@ THE SOFTWARE.
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const channels=JSON.parse($('channels').textContent).filter(c=>!c.disabled);
+const channels=JSON.parse($('channels').textContent);
 const isYoutube=c=>c.type==='youtube';
 const storageKey=c=>isYoutube(c)?'youtube:'+c.channelId:c.name;
 const openSource=$('openSource'),mode=$('mode');
@@ -543,7 +562,7 @@ const buttons=channels.map(function(c,i){
  const b=document.createElement('button'),num=document.createElement('span'),label=document.createElement('span');
  b.className=c.disabled?'off':'';
  num.className='num';num.setAttribute('aria-hidden','true');num.textContent=('0'+(i+1)).slice(-2);
- label.textContent=c.name;b.appendChild(num);b.appendChild(label);
+ label.textContent=c.name;b.title=c.name;b.appendChild(num);b.appendChild(label);
  b.setAttribute('aria-label',(isYoutube(c)?'유튜브 ':'')+c.name+(c.disabled?' 방송 없음':''));
  b.onclick=()=>select(c,true);$('list').appendChild(b);return b;
 });
@@ -564,6 +583,7 @@ function volume(){
 }
 function clean(){
  seq++; clearTimeout(watchdog);clearInterval(listen);
+ if(player){try{player.destroy()}catch(e){}player=null}
  if(hls){hls.destroy();hls=null}
  if(video){video.pause();video.removeAttribute('src');video.load();video=null}
  media.textContent='';frame=null;touch.hidden=true;message.textContent='';
@@ -585,14 +605,64 @@ function select(c,user){
  setState(false,'연결 중');
  if(youtube)embedYoutube(c);else if(c.url)direct(c);else embed(c);
 }
+let apiPromise,player;
+function loadYoutube(){
+ if(window.YT&&YT.Player)return Promise.resolve(YT);
+ if(!apiPromise)apiPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  const timer=setTimeout(()=>{script.remove();apiPromise=null;reject(new Error('YouTube API timeout'))},18000);
+  window.onYouTubeIframeAPIReady=()=>{clearTimeout(timer);resolve(window.YT)};
+  script.src='https://www.youtube.com/iframe_api';
+  script.onerror=()=>{clearTimeout(timer);script.remove();apiPromise=null;reject(new Error('YouTube API'))};
+  document.head.appendChild(script);
+ });
+ return apiPromise;
+}
 function embedYoutube(c){
  const id=seq,f=document.createElement('iframe');frame=f;
  const path=c.mode==='live'?'live_stream?channel='+c.channelId:'videoseries?list=UU'+c.channelId.slice(2);
- f.title=c.name;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
+ f.title=c.name;f.id='youtube-player';f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';
  f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- f.src='https://www.youtube.com/embed/'+path+'&autoplay=1&rel=0';
+ f.src='https://www.youtube.com/embed/'+path+'&autoplay=1&rel=0&playsinline=1&enablejsapi=1&mute='+
+  (muted?'1':'0')+'&origin='+encodeURIComponent(location.origin);
  f.onerror=()=>{if(id===seq)off()};
  media.appendChild(f);
+ let skips=0;
+ function waitForVideo(){
+  clearTimeout(watchdog);
+  watchdog=setTimeout(()=>{if(id===seq&&!playing)setState(false,'새 탭에서 재생 가능')},22000);
+ }
+ function failed(event){
+  if(id!==seq)return;
+  if(skips>=10){off();return}
+  skips++;
+  setState(false,'다음 영상 '+skips+'/10');
+  waitForVideo();
+  try{
+   event.target.nextVideo();
+  }catch(e){off()}
+ }
+ waitForVideo();
+ loadYoutube().then(api=>{
+  if(id!==seq)return;
+  player=new api.Player(f,{events:{
+   onReady(event){
+    if(id!==seq)return;
+    const p=event.target;
+    if(muted)p.mute();else p.unMute();
+    p.playVideo();
+   },
+   onStateChange(event){
+    if(id!==seq)return;
+    if(event.data===1){clearTimeout(watchdog);setState(true,'재생 중');touch.hidden=false}
+    if(event.data===2){clearTimeout(watchdog);setState(false,'일시정지');touch.hidden=true}
+    if(event.data===3)setState(false,'불러오는 중');
+    if(event.data===0){setState(false,'재생 종료');touch.hidden=true}
+   },
+   onAutoplayBlocked(){if(id===seq){touch.hidden=true;setState(false,'재생 대기')}},
+   onError:failed
+  }});
+ }).catch(()=>{if(id===seq)setState(false,'외부 플레이어')});
 }
 function start(v,id){
  const p=v.play();
@@ -647,7 +717,7 @@ function embed(c){
  media.appendChild(f);
 }
 window.addEventListener('message',function(e){
- if(!frame||e.source!==frame.contentWindow||e.origin!==ytOrigin)return;
+ if(!frame||!frame.dataset.yt||e.source!==frame.contentWindow||e.origin!==ytOrigin)return;
  let data;try{data=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}
  if(!data)return;
  if(data.event==='onError'){off();return}
@@ -665,6 +735,7 @@ window.addEventListener('message',function(e){
 });
 function togglePlay(){
  if(video){if(video.paused)start(video,seq);else video.pause()}
+ else if(player&&player.playVideo){if(playing)player.pauseVideo();else player.playVideo()}
  else if(frame&&frame.dataset.yt)command(playing?'pauseVideo':'playVideo');
  else if(!frame)select(current,true);
 }
@@ -672,7 +743,10 @@ play.onclick=togglePlay;
 sound.onclick=()=>{
  muted=!muted;volume();
  if(video){video.muted=muted;if(video.paused)start(video,seq)}
- if(frame){command(muted?'mute':'unMute');if(!playing)command('playVideo')}
+ if(player&&player.mute){
+  if(muted)player.mute();else player.unMute();
+  if(!playing)player.playVideo();
+ }else if(frame){command(muted?'mute':'unMute');if(!playing)command('playVideo')}
 };
 function view(on){
  wide=on;tv.classList.toggle('wide',wide);fit();
@@ -706,7 +780,7 @@ document.addEventListener('keydown',function(e){
  if(e.key==='Escape'&&wide)full();
  if(e.target===stage && (e.key==='Enter'||e.key===' ')){e.preventDefault();togglePlay()}
 });
-volume();select(channels.find(c=>storageKey(c)===saved||(!isYoutube(c)&&c.sourceName===saved))||channels[0],false);
+volume();select(channels.find(c=>storageKey(c)===saved||(!isYoutube(c)&&c.sourceName===saved))||channels.find(c=>!c.disabled)||channels[0],false);
 })();
 </script>
 </body>
