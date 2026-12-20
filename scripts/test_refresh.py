@@ -16,8 +16,9 @@ class Tests(unittest.TestCase):
         self.page = SimpleNamespace(name=self.row["name"], sources=[])
 
     def test_fixed_keys(self):
-        self.assertEqual([row["name"] for row in self.rows], [
-            "EBS 1TV", "EBS 2TV", "MBC", "SBS", "TVCHOSUN JOY", "tvN D ENT", "어서와 한국은 처음이지"
+        self.assertEqual([row["name"] for row in self.rows if r.is_tv(row)], [
+            "EBS 1TV", "EBS 2TV", "MBC", "SBS", "TVCHOSUN JOY", "tvN D ENT",
+            "Yonhap News TV", "어서와 한국은 처음이지"
         ])
         self.assertEqual(r.replace(self.text, self.rows), self.text)
         self.rows[0]["name"] += "?"
@@ -99,12 +100,42 @@ class Tests(unittest.TestCase):
         self.assertEqual(page.sources,["/ok.m3u8"])
         self.assertEqual(page.name,"ABC")
 
+    def test_skip_youtube_even_when_tv_changes(self):
+        youtube = [row for row in self.rows if row.get("type") == "youtube"]
+        self.assertTrue(youtube)
+        self.assertEqual(len({row["channelId"] for row in youtube}), len(youtube))
+        for row in youtube:
+            self.assertRegex(row["channelId"], r"^UC[A-Za-z0-9_-]{22}$")
+            self.assertIn(row["mode"], ("playlist", "live"))
+            self.assertTrue(row["fallbackUrl"].startswith("https://www.youtube.com/"))
+        # Deliberately share a name and put YouTube entries on both sides of the TV row.
+        tv = dict(self.row, name=youtube[0]["name"], title=youtube[0]["name"] + r.SUFFIX)
+        mixed = [youtube[0], tv, *youtube[1:]]
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "mixed.html"
+            path.write_text(r.ARRAY.sub(lambda m: m[1] + r.dump(mixed) + m[3], self.text),
+                            encoding="utf-8")
+            with patch.object(r, "HTML", path), patch.object(r, "log"), \
+                 patch.object(r, "check", return_value=self.missing) as check, \
+                 patch.object(r, "index_by_name", return_value={}) as index, \
+                 patch.object(r, "decide", return_value=(dict(tv, disabled=True), "offline")) as decide:
+                r.refresh(frames=True)
+                check.assert_called_once_with(tv["url"])
+                index.assert_called_once_with([tv["name"]])
+                decide.assert_called_once_with(tv, self.missing, [], True)
+            updated = path.read_text(encoding="utf-8")
+            mixed[1]["disabled"] = True
+            self.assertEqual(r.load(updated), mixed)
+            mixed[0]["disabled"] = True
+            with self.assertRaises(ValueError):
+                r.replace(updated, mixed)
+
     def test_changes_only(self):
         with TemporaryDirectory() as tmp:
             path=Path(tmp)/"test.html"
             log=Path(tmp)/"test.log"
             msg=Path(tmp)/"test.txt"
-            rows=[dict(row, disabled=False, url=self.row["url"]) for row in self.rows]
+            rows=[dict(row, disabled=False, url=self.row["url"]) if r.is_tv(row) else row for row in self.rows]
             path.write_text(r.replace(self.text,rows),encoding="utf-8",newline="\n")
             with patch.object(r,"HTML",path), patch.object(r,"LOG",log), \
                  patch.object(r,"check",return_value=(True,"200")), patch.object(r,"index_by_name",return_value={}):

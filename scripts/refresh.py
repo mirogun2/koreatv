@@ -192,16 +192,21 @@ def source_name(row):
     return row.get("sourceName", row["name"])
 
 
+def is_tv(row):
+    return row.get("type") != "youtube"
+
+
 def load(text):
     found = list(ARRAY.finditer(text))
     if len(found) != 1:
         raise ValueError("expected exactly one channel array")
     rows = json.loads(found[0][2])
-    names = [r["name"] for r in rows]
+    tv = [r for r in rows if is_tv(r)]
+    names = [r["name"] for r in tv]
     if (not rows or len(names) != len(set(names)) or
             any(not n or re.search(r"[\x00-\x1f]", n) for n in names)):
         raise ValueError("empty or duplicate key")
-    for row in rows:
+    for row in tv:
         if row["title"] != source_name(row) + SUFFIX:
             raise ValueError("fixed name and source title do not match")
     return rows
@@ -213,9 +218,13 @@ def dump(rows):
 
 def replace(text, rows):
     old = load(text)
-    immutable = lambda entries: [{k:v for k,v in r.items() if k not in ("url","disabled","iframe")}
-                                 for r in entries]
-    if immutable(old) != immutable(rows):
+
+    def immutable(row):
+        if not is_tv(row):
+            return row
+        return {k: v for k, v in row.items() if k not in ("url", "disabled", "iframe")}
+
+    if list(map(immutable, old)) != list(map(immutable, rows)):
         raise ValueError("channel key or order changed")
     if rows == old:
         return text
@@ -368,7 +377,10 @@ def summary(row):
 
 def refresh(frames=False, message=None):
     raw = HTML.read_bytes().decode("utf-8")
-    rows = load(raw)
+    after = load(raw)
+    # Preserve positions even when a YouTube channel has the same name as a TV station.
+    positions = [i for i, row in enumerate(after) if is_tv(row)]
+    rows = [after[i] for i in positions]
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         results = list(pool.map(check, (r["url"] for r in rows)))
     candidates = {}
@@ -377,16 +389,16 @@ def refresh(frames=False, message=None):
             candidates = index_by_name([source_name(r) for r in rows])
         except (Unavailable, ValueError, KeyError, TypeError) as err:
             print("iptv-org skipped:", type(err).__name__)
-    changes, after = [], []
+    changes = []
     def evaluate(item):
         row, status = item
         return decide(row, status, candidates.get(source_name(row), []), frames)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         outcomes = list(pool.map(evaluate, zip(rows, results)))
-    for row, result, (current, source) in zip(rows, results, outcomes):
+    for i, row, result, (current, source) in zip(positions, rows, results, outcomes):
         name = row["name"]
         print(f"{name} | HEAD {result[1]} | {source}")
-        after.append(current)
+        after[i] = current
         if row != current:
             changes.append((name, f"{name} | {summary(row)} -> {summary(current)} | {source}"))
     new_text = replace(raw, after)
@@ -401,7 +413,8 @@ def refresh(frames=False, message=None):
     if message:
         message.write_text("Refresh channels: " + ", ".join(n for n,_ in changes) + "\n"
                            if changes else "", encoding="utf-8")
-    print(f"Channels: {len(rows)}, changed: {len(changes)}, disabled: {sum(r['disabled'] for r in after)}")
+    print(f"TV: {len(rows)}, changed: {len(changes)}, disabled: {sum(after[i]['disabled'] for i in positions)}, "
+          f"YouTube skipped: {len(after) - len(rows)}")
 
 
 def serve():
