@@ -1,0 +1,66 @@
+name: Refresh Korea TV
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: koreatv-main
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Prepare browser for iframe channels
+        run: |
+          mkdir -p logs
+          python -m pip install 'playwright==1.59.0' 2>&1 | tee -a "$RUNNER_TEMP/refresh-run.log"
+          python -m playwright install --with-deps chromium 2>&1 | tee -a "$RUNNER_TEMP/refresh-run.log"
+      - name: Check channels and replace dead links
+        run: |
+          python -u scripts/refresh.py --frames --message-file "$RUNNER_TEMP/commit.txt" 2>&1 | tee -a "$RUNNER_TEMP/refresh-run.log"
+      - name: Publish only changed channels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- koreatv.html; then
+            echo 'No channel changes.'
+            exit 0
+          fi
+          test -s "$RUNNER_TEMP/commit.txt"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- koreatv.html logs/refresh.log
+          git commit -F "$RUNNER_TEMP/commit.txt"
+          git push origin HEAD:main
+          # Push events created by GITHUB_TOKEN do not start a branch Pages build.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+      - name: Record failure
+        if: failure()
+        run: |
+          printf 'Failed workflow run %s, attempt %s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$RUNNER_TEMP/refresh-run.log"
+      - name: Save failure logs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: refresh-failure-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            logs/refresh.log
+            ${{ runner.temp }}/refresh-run.log
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,91 @@
+"""Offline regression checks. No streams are opened."""
+import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from types import SimpleNamespace
+from scripts import refresh as r
+
+
+class Tests(unittest.TestCase):
+    def setUp(self):
+        self.text = r.HTML.read_text(encoding="utf-8")
+        self.rows = r.load(self.text)
+        self.row = dict(self.rows[0], url="https://example.org/old.m3u8", disabled=False)
+        self.missing = (False, "HTTP 404")
+        self.page = SimpleNamespace(name=self.row["name"], sources=[])
+
+    def test_fixed_keys(self):
+        self.assertEqual(len(self.rows), 8)
+        self.assertEqual(r.replace(self.text, self.rows), self.text)
+        self.rows[0]["name"] += "?"
+        with self.assertRaises(ValueError):
+            r.replace(self.text, self.rows)
+
+    def test_head(self):
+        with patch.object(r,"curl",return_value=({"content-type":"text/html"},b"", "")) as req:
+            self.assertFalse(r.check(self.row["url"])[0])
+            req.assert_called_once_with(self.row["url"],head=True)
+        with patch.object(r,"curl",return_value=({"content-type":"video/MP2T"},b"", "")):
+            self.assertTrue(r.check(self.row["url"])[0])
+        with patch.object(r,"curl",return_value=({"content-type":"application/x-mpegURL"},b"HTML","")):
+            self.assertFalse(r.check(self.row["url"],True)[0])
+
+    def test_alternatives(self):
+        url = "https://example.org/new.m3u8"
+        with patch.object(r,"check",return_value=(True,"200")), patch.object(r,"garden_page") as garden:
+            changed,_ = r.decide(self.row,self.missing,[url])
+            self.assertEqual(changed["url"],url)
+            garden.assert_not_called()
+            self.page.sources = [url]
+            garden.return_value = self.page
+            self.assertEqual(r.decide(self.row,self.missing,[])[0],changed)
+            garden.side_effect = ValueError("changed layout")
+            skipped,_ = r.decide(self.row,self.missing,[])
+            self.assertTrue(skipped["disabled"])
+            self.assertEqual(skipped["url"],self.row["url"])
+
+    def test_retry(self):
+        with patch.object(r,"garden_page",return_value=self.page):
+            disabled,_ = r.decide(self.row,self.missing,[])
+            self.assertTrue(disabled["disabled"])
+            recovered,_ = r.decide(disabled,(True,"200"),[])
+            self.assertEqual(recovered,self.row)
+            frame = dict(self.row,url="",iframe="https://www.youtube-nocookie.com/embed/abcdefghijk")
+            with patch.object(r,"find_player",return_value=(frame["iframe"],False)):
+                rejected,_ = r.decide(frame,self.missing,[],True)
+                self.assertTrue(rejected["disabled"])
+            with patch.object(r,"find_player",return_value=(frame["iframe"],True)):
+                self.assertEqual(r.decide(rejected,self.missing,[],True)[0],frame)
+
+    def test_markup(self):
+        page = r.Garden()
+        page.feed('<title>ABC'+r.SUFFIX+'</title><video id="vast-ad-video" src="ad.m3u8"></video>'
+                  '<video><source src="/ok.m3u8"></video><source src="/other.mp4">')
+        self.assertEqual(page.sources,["/ok.m3u8"])
+        self.assertEqual(page.name,"ABC")
+
+    def test_changes_only(self):
+        with TemporaryDirectory() as tmp:
+            path=Path(tmp)/"test.html"
+            log=Path(tmp)/"test.log"
+            msg=Path(tmp)/"test.txt"
+            rows=[dict(row, disabled=False, url=self.row["url"]) for row in self.rows]
+            path.write_text(r.replace(self.text,rows),encoding="utf-8",newline="\n")
+            with patch.object(r,"HTML",path), patch.object(r,"LOG",log), \
+                 patch.object(r,"check",return_value=(True,"200")), patch.object(r,"index_by_name",return_value={}):
+                r.refresh(message=msg)
+                self.assertFalse(log.exists())
+                self.assertFalse(msg.read_bytes())
+                rows[0]["disabled"]=True
+                path.write_text(r.replace(self.text,rows),encoding="utf-8",newline="\n")
+                r.refresh(message=msg)
+                self.assertIn(rows[0]["name"],msg.read_text(encoding="utf-8"))
+                once=log.read_bytes()
+                r.refresh(message=msg)
+                self.assertEqual(once,log.read_bytes())
+                self.assertFalse(msg.read_bytes())
+
+
+if __name__ == "__main__":
+    unittest.main()
